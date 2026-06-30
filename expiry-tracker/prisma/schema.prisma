@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Category {
+  GROCERY
+  COSMETIC
+  MEDICINE
+  COUPON
+  OTHER
+}
+
+enum ItemStatus {
+  ACTIVE
+  FINISHED
+  EXPIRED
+}
+
+model Item {
+  id             String     @id @default(cuid())
+  category       Category
+  name           String
+  expiryDate     DateTime
+  bestBeforeDate DateTime?
+  price          Float?
+  quantity       Float?
+  quantityUnit   String?
+  status         ItemStatus @default(ACTIVE)
+  photoUrl       String?
+  createdAt      DateTime   @default(now())
+  finishedAt     DateTime?
+}
+
+model NotificationRule {
+  id               String   @id @default(cuid())
+  category         Category @unique
+  remindDaysBefore String
+  enabled          Boolean  @default(true)
+}
+
+model AppSettings {
+  id                   String  @id @default("default")
+  notificationsEnabled Boolean @default(true)
+  notifyHour           Int     @default(8)
+}
