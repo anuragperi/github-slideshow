@@ -21,9 +21,11 @@ A mobile-first Progressive Web App for tracking expiry and best-before dates at 
 ```bash
 cd expiry-tracker
 npm install
-npm run db:migrate
-npm run dev
+cp .env.example .env   # optional; defaults work without this
+npm run dev            # applies migrations, then starts the server
 ```
+
+For a fresh local database with interactive migration prompts, run `npm run db:migrate` instead.
 
 Open [http://localhost:3000](http://localhost:3000) on your phone or browser.
 
