@@ -33,6 +33,11 @@ Open [http://localhost:3000](http://localhost:3000) on your phone or browser.
 2. Use **Add to Home Screen** / **Install app**
 3. In Settings, tap **Enable push notifications**
 
+## Specification
+
+See [SPEC.md](./SPEC.md) for the full product and technical specification — data model,
+API contract, risk/notification logic, phased roadmap, and acceptance criteria.
+
 ## Tech stack
 
 - Next.js 16 (App Router)
